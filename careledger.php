@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name:       EOSITE Agency Command Palette, 404 Monitor & Client Care Reporter
+ * Plugin Name:       CareLedger - Admin Cmd+K, 404 & Client Reports
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       B2B agency productivity powerhouse with zero frontend overhead: instant Cmd+K / Ctrl+K Spotlight command palette inside wp-admin, lightweight local 404 broken-link monitor with 301 rule export, and automated update audit ledger generating white-label printable monthly Client Maintenance PDF Reports.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Tested up to:      6.7
  * Requires PHP:      7.4
- * Author:            Abdullah Al Shoyeb (EOSITE)
+ * Author:            Abdullah Al Shoyeb
  * Author URI:        https://eosite.com/about/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       eosite-agency-command-reporter
+ * Text Domain:       careledger
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,7 +31,7 @@ add_filter(
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( admin_url( 'tools.php?page=eosite-agency-reporter' ) ),
-				esc_html__( 'Care Reports & 404s', 'eosite-agency-command-reporter' )
+				esc_html__( 'Care Reports & 404s', 'careledger' )
 			)
 		);
 		return $links;
@@ -184,8 +184,8 @@ add_action(
 	'admin_menu',
 	static function () {
 		add_management_page(
-			__( 'Agency Care Reporter & 404s', 'eosite-agency-command-reporter' ),
-			__( 'Agency Reporter', 'eosite-agency-command-reporter' ),
+			__( 'CareLedger Reports & 404s', 'careledger' ),
+			__( 'CareLedger', 'careledger' ),
 			'manage_options',
 			'eosite-agency-reporter',
 			'eosite_acr_render_admin_page'
@@ -218,28 +218,28 @@ function eosite_acr_render_admin_page() {
 	$active  = (array) get_option( 'active_plugins', array() );
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'EOSITE Agency Care Reporter, Cmd+K Spotlight & 404 Monitor', 'eosite-agency-command-reporter' ); ?></h1>
+		<h1><?php esc_html_e( 'CareLedger - Admin Cmd+K, 404 & Client Reports', 'careledger' ); ?></h1>
 		<p>
-			<?php esc_html_e( 'Press Ctrl+K (Cmd+K on Mac) anywhere inside wp-admin for instant navigation, or print a white-label monthly client maintenance report below.', 'eosite-agency-command-reporter' ); ?>
-			<a href="https://eosite.com/agency-partner-kit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Agency Partner SLA Kit ->', 'eosite-agency-command-reporter' ); ?></a> &middot;
-			<a href="https://eosite.com/tools/redirects-rule-generator/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '301 Redirect Rule Generator', 'eosite-agency-command-reporter' ); ?></a>
+			<?php esc_html_e( 'Press Ctrl+K (Cmd+K on Mac) anywhere inside wp-admin for instant navigation, or print a white-label monthly client maintenance report below.', 'careledger' ); ?>
+			<a href="https://eosite.com/agency-partner-kit/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Agency Partner SLA Kit ->', 'careledger' ); ?></a> &middot;
+			<a href="https://eosite.com/tools/redirects-rule-generator/" target="_blank" rel="noopener noreferrer"><?php esc_html_e( '301 Redirect Rule Generator', 'careledger' ); ?></a>
 		</p>
 
 		<div class="card" style="max-width:960px;padding:18px 22px;margin-bottom:20px;">
-			<h2><?php esc_html_e( 'White-Label Client Maintenance Report (Print / Save PDF)', 'eosite-agency-command-reporter' ); ?></h2>
+			<h2><?php esc_html_e( 'White-Label Client Maintenance Report (Print / Save PDF)', 'careledger' ); ?></h2>
 			<form method="post" action="" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
 				<?php wp_nonce_field( 'eosite_acr_brand_nonce' ); ?>
 				<input type="text" name="agency_name" value="<?php echo esc_attr( (string) ( $brand['agency_name'] ?? '' ) ); ?>" placeholder="Agency Name">
 				<input type="text" name="client_name" value="<?php echo esc_attr( (string) ( $brand['client_name'] ?? '' ) ); ?>" placeholder="Client Name">
-				<button type="submit" name="eosite_acr_save_brand" class="button button-secondary"><?php esc_html_e( 'Update Labels', 'eosite-agency-command-reporter' ); ?></button>
-				<button type="button" onclick="window.print()" class="button button-primary"><?php esc_html_e( 'Print / Save PDF Report', 'eosite-agency-command-reporter' ); ?></button>
+				<button type="submit" name="eosite_acr_save_brand" class="button button-secondary"><?php esc_html_e( 'Update Labels', 'careledger' ); ?></button>
+				<button type="button" onclick="window.print()" class="button button-primary"><?php esc_html_e( 'Print / Save PDF Report', 'careledger' ); ?></button>
 			</form>
 			<div style="border:1px solid #cbd5e1;padding:18px;background:#fff;color:#0f172a;">
-				<h3 style="margin-top:0;"><?php echo esc_html( (string) ( $brand['agency_name'] ?? '' ) ); ?> &mdash; <?php esc_html_e( 'Monthly Care & Health Report', 'eosite-agency-command-reporter' ); ?></h3>
+				<h3 style="margin-top:0;"><?php echo esc_html( (string) ( $brand['agency_name'] ?? '' ) ); ?> &mdash; <?php esc_html_e( 'Monthly Care & Health Report', 'careledger' ); ?></h3>
 				<p><strong>Client Site:</strong> <?php echo esc_html( (string) ( $brand['client_name'] ?? '' ) ); ?> (<?php echo esc_html( home_url( '/' ) ); ?>) &middot; <strong>PHP:</strong> <?php echo esc_html( PHP_VERSION ); ?> &middot; <strong>WP:</strong> <?php echo esc_html( get_bloginfo( 'version' ) ); ?> &middot; <strong>Active Plugins:</strong> <?php echo esc_html( (string) count( $active ) ); ?> / <?php echo esc_html( (string) count( $plugins ) ); ?></p>
-				<h4><?php esc_html_e( 'Logged Update History', 'eosite-agency-command-reporter' ); ?></h4>
+				<h4><?php esc_html_e( 'Logged Update History', 'careledger' ); ?></h4>
 				<?php if ( empty( $ledger ) ) : ?>
-					<p><?php esc_html_e( 'No updates recorded since plugin activation yet.', 'eosite-agency-command-reporter' ); ?></p>
+					<p><?php esc_html_e( 'No updates recorded since plugin activation yet.', 'careledger' ); ?></p>
 				<?php else : ?>
 					<ul>
 						<?php foreach ( array_slice( $ledger, 0, 15 ) as $u ) : ?>
@@ -251,16 +251,16 @@ function eosite_acr_render_admin_page() {
 		</div>
 
 		<div class="card" style="max-width:960px;padding:18px 22px;">
-			<h2><?php esc_html_e( '404 Broken URL Monitor (Top Captured Paths)', 'eosite-agency-command-reporter' ); ?></h2>
+			<h2><?php esc_html_e( '404 Broken URL Monitor (Top Captured Paths)', 'careledger' ); ?></h2>
 			<form method="post" action="" style="margin-bottom:10px;">
 				<?php wp_nonce_field( 'eosite_acr_404_nonce' ); ?>
-				<button type="submit" name="eosite_acr_clear_404" class="button"><?php esc_html_e( 'Clear 404 Log', 'eosite-agency-command-reporter' ); ?></button>
+				<button type="submit" name="eosite_acr_clear_404" class="button"><?php esc_html_e( 'Clear 404 Log', 'careledger' ); ?></button>
 			</form>
 			<table class="widefat striped">
 				<thead><tr><th>Missing Path</th><th>Hits</th><th>Last Seen</th></tr></thead>
 				<tbody>
 					<?php if ( empty( $hits ) ) : ?>
-						<tr><td colspan="3"><?php esc_html_e( 'No 404 paths captured yet.', 'eosite-agency-command-reporter' ); ?></td></tr>
+						<tr><td colspan="3"><?php esc_html_e( 'No 404 paths captured yet.', 'careledger' ); ?></td></tr>
 					<?php else : ?>
 						<?php foreach ( $hits as $h ) : ?>
 							<tr><td><code><?php echo esc_html( (string) $h['path'] ); ?></code></td><td><?php echo esc_html( (string) $h['hits'] ); ?></td><td><?php echo esc_html( (string) $h['last_ts'] ); ?></td></tr>
@@ -272,3 +272,4 @@ function eosite_acr_render_admin_page() {
 	</div>
 	<?php
 }
+
