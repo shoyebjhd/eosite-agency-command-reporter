@@ -3,7 +3,7 @@
  * Plugin Name:       CareLedger
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       B2B agency & maintenance suite with zero frontend weight: global Cmd+K / Ctrl+K Spotlight command palette in wp-admin with keyboard navigation, automated Core/Plugin/Theme update audit ledger, lightweight 404 broken-URL monitor with 1-click Apache/Nginx 301 redirect export, and white-label Client PDF Maintenance Reports.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_ACR_VERSION', '2.0.0' );
+define( 'EOSITE_ACR_VERSION', '2.1.0' );
 define( 'CLEDGER_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_ACR_OPT_UPDATES', 'eosite_acr_update_ledger' );
 define( 'EOSITE_ACR_OPT_404S', 'eosite_acr_404_ring' );
@@ -231,6 +231,18 @@ function eosite_acr_render_admin_page() {
 		$ht_rules[]    = 'Redirect 301 ' . $p . ' ' . home_url( '/' );
 		$nginx_rules[] = 'location = ' . $p . ' { return 301 /; }';
 	}
+	$client_summary = sprintf(
+		"CareLedger Maintenance Summary (%s — %s)\nWP Core: %s | PHP: %s | Active Plugins: %d/%d | Updates Logged: %d | Open 404s: %d\nNote: %s",
+		gmdate( 'M Y' ),
+		home_url( '/' ),
+		get_bloginfo( 'version' ),
+		PHP_VERSION,
+		count( $active ),
+		count( $plugins ),
+		count( $ledger ),
+		count( $hits ),
+		(string) ( $brand['exec_note'] ?? '' )
+	);
 	?>
 	<div class="wrap cl-studio">
 		<div class="cl-toast <?php echo '' !== $notice_msg ? 'is-visible' : ''; ?>" id="cl-toast" role="status"><?php echo esc_html( $notice_msg ); ?></div>
@@ -246,6 +258,7 @@ function eosite_acr_render_admin_page() {
 				<p><?php esc_html_e( 'Press Ctrl+K / Cmd+K anywhere in wp-admin for instant navigation, export Apache/Nginx 301 redirects from 404s, and print white-label Client Maintenance PDF Reports.', 'careledger' ); ?></p>
 			</div>
 			<div class="cl-hero-actions">
+				<button type="button" class="cl-btn cl-btn-ghost cl-copy-rules" data-rules="<?php echo esc_attr( $client_summary ); ?>"><?php esc_html_e( 'Copy Client Summary', 'careledger' ); ?></button>
 				<button type="button" id="cl-open-cmdk" class="cl-btn cl-btn-ghost"><?php esc_html_e( 'Launch Cmd+K Spotlight', 'careledger' ); ?></button>
 				<button type="button" id="cl-print-btn" class="cl-btn cl-btn-primary"><?php esc_html_e( 'Print / Save PDF Report', 'careledger' ); ?></button>
 			</div>
