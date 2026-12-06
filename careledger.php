@@ -3,7 +3,7 @@
  * Plugin Name:       CareLedger
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       B2B agency & maintenance suite with zero frontend weight: global Cmd+K / Ctrl+K Spotlight command palette in wp-admin with keyboard navigation, automated Core/Plugin/Theme update audit ledger, lightweight 404 broken-URL monitor with 1-click Apache/Nginx 301 redirect export, and white-label Client PDF Maintenance Reports.
- * Version:           2.1.0
+ * Version:           2.2.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_ACR_VERSION', '2.1.0' );
+define( 'EOSITE_ACR_VERSION', '2.2.0' );
 define( 'CLEDGER_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_ACR_OPT_UPDATES', 'eosite_acr_update_ledger' );
 define( 'EOSITE_ACR_OPT_404S', 'eosite_acr_404_ring' );
