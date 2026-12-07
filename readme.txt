@@ -4,7 +4,7 @@ Tags: maintenance report, client report, command palette, agency, 404 monitor
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,9 @@ Agency maintenance command palette (Cmd+K), automatic update audit ledger, broke
 2. Press `Cmd+K` / `Ctrl+K` anywhere in wp-admin or open **Tools -> CareLedger**.
 
 == Changelog ==
+
+= 2.3.0 =
+* Added PHP Debug Log Tail Inspector tab safely displaying recent WP_CONTENT_DIR/debug.log lines inside WP-Admin.
 
 = 2.2.0 =
 * Added WP-Admin mobile & tablet responsiveness (`<= 782px`) with stacked report header layout and scrollable ledger tables.

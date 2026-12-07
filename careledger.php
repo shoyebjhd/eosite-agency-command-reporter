@@ -3,7 +3,7 @@
  * Plugin Name:       CareLedger
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       B2B agency & maintenance suite with zero frontend weight: global Cmd+K / Ctrl+K Spotlight command palette in wp-admin with keyboard navigation, automated Core/Plugin/Theme update audit ledger, lightweight 404 broken-URL monitor with 1-click Apache/Nginx 301 redirect export, and white-label Client PDF Maintenance Reports.
- * Version:           2.2.0
+ * Version:           2.3.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_ACR_VERSION', '2.2.0' );
+define( 'EOSITE_ACR_VERSION', '2.3.0' );
 define( 'CLEDGER_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_ACR_OPT_UPDATES', 'eosite_acr_update_ledger' );
 define( 'EOSITE_ACR_OPT_404S', 'eosite_acr_404_ring' );
@@ -290,6 +290,7 @@ function eosite_acr_render_admin_page() {
 		<div class="cl-tabs">
 			<button type="button" class="cl-tab is-active" data-tab="report"><?php esc_html_e( 'Client PDF Report & Branding', 'careledger' ); ?></button>
 			<button type="button" class="cl-tab" data-tab="redirects"><?php esc_html_e( '404 Monitor & 301 Rules', 'careledger' ); ?> (<?php echo esc_html( (string) count( $hits ) ); ?>)</button>
+			<button type="button" class="cl-tab" data-tab="debuglog"><?php esc_html_e( 'PHP Debug Log Tail', 'careledger' ); ?></button>
 		</div>
 
 		<div class="cl-tab-pane is-active" data-pane="report">
@@ -368,6 +369,21 @@ function eosite_acr_render_admin_page() {
 						<?php endif; ?>
 					</tbody>
 				</table>
+			</div>
+		</div>
+
+		<div class="cl-tab-pane" data-pane="debuglog">
+			<div class="cl-panel">
+				<h2><?php esc_html_e( 'WP_CONTENT_DIR / debug.log Tail (Last 25 Lines)', 'careledger' ); ?></h2>
+				<?php
+				$dbg_file  = trailingslashit( WP_CONTENT_DIR ) . 'debug.log';
+				$dbg_lines = ( file_exists( $dbg_file ) && is_readable( $dbg_file ) ) ? file( $dbg_file, FILE_IGNORE_NEW_LINES ) : false;
+				if ( ! is_array( $dbg_lines ) || empty( $dbg_lines ) ) :
+					?>
+					<p><?php esc_html_e( 'Clean — no debug.log entries present.', 'careledger' ); ?></p>
+				<?php else : ?>
+					<pre style="background:#0b1120;color:#fca5a5;padding:14px;border-radius:8px;overflow:auto;max-height:380px;font-size:12px;"><?php echo esc_html( implode( "\n", array_slice( $dbg_lines, -25 ) ) ); ?></pre>
+				<?php endif; ?>
 			</div>
 		</div>
 	</div>
