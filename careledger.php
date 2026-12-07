@@ -3,7 +3,7 @@
  * Plugin Name:       CareLedger
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       B2B agency & maintenance suite with zero frontend weight: global Cmd+K / Ctrl+K Spotlight command palette in wp-admin with keyboard navigation, automated Core/Plugin/Theme update audit ledger, lightweight 404 broken-URL monitor with 1-click Apache/Nginx 301 redirect export, and white-label Client PDF Maintenance Reports.
- * Version:           2.3.0
+ * Version:           2.3.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_ACR_VERSION', '2.3.0' );
+define( 'EOSITE_ACR_VERSION', '2.3.1' );
 define( 'CLEDGER_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_ACR_OPT_UPDATES', 'eosite_acr_update_ledger' );
 define( 'EOSITE_ACR_OPT_404S', 'eosite_acr_404_ring' );
@@ -377,7 +377,20 @@ function eosite_acr_render_admin_page() {
 				<h2><?php esc_html_e( 'WP_CONTENT_DIR / debug.log Tail (Last 25 Lines)', 'careledger' ); ?></h2>
 				<?php
 				$dbg_file  = trailingslashit( WP_CONTENT_DIR ) . 'debug.log';
-				$dbg_lines = ( file_exists( $dbg_file ) && is_readable( $dbg_file ) ) ? file( $dbg_file, FILE_IGNORE_NEW_LINES ) : false;
+				$dbg_lines = false;
+				if ( file_exists( $dbg_file ) && is_readable( $dbg_file ) ) {
+					$dbg_size = (int) @filesize( $dbg_file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+					$fh       = @fopen( $dbg_file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.PHP.NoSilencedErrors.Discouraged
+					if ( $fh ) {
+						$chunk_len = 65536;
+						if ( $dbg_size > $chunk_len ) {
+							fseek( $fh, $dbg_size - $chunk_len );
+						}
+						$tail_raw = (string) fread( $fh, $chunk_len ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+						fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+						$dbg_lines = array_values( array_filter( explode( "\n", str_replace( "\r\n", "\n", $tail_raw ) ), static function ( $l ) { return '' !== trim( $l ); } ) );
+					}
+				}
 				if ( ! is_array( $dbg_lines ) || empty( $dbg_lines ) ) :
 					?>
 					<p><?php esc_html_e( 'Clean — no debug.log entries present.', 'careledger' ); ?></p>
