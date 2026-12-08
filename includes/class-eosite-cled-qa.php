@@ -281,6 +281,7 @@ class Eosite_Cled_Qa {
 		);
 
 		// 18. XML-RPC Disabled
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Auditing core WordPress xmlrpc_enabled filter state.
 		$xmlrpc_on = (bool) apply_filters( 'xmlrpc_enabled', true );
 		$checks[]  = array(
 			'id'     => '18',

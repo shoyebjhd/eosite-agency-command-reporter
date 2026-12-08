@@ -705,122 +705,122 @@ msgstr ""
 msgid "Block PHP execution in wp-content/uploads via .htaccess or Nginx rule."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:288
+#: includes/class-eosite-cled-qa.php:289
 msgid "XML-RPC Attack Surface Blocked"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:290
+#: includes/class-eosite-cled-qa.php:291
 msgid "XML-RPC filter disabled."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:290
+#: includes/class-eosite-cled-qa.php:291
 msgid "XML-RPC currently enabled."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:291
+#: includes/class-eosite-cled-qa.php:292
 msgid "Disable XML-RPC if Jetpack/mobile XML-RPC clients are not required."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:300
+#: includes/class-eosite-cled-qa.php:301
 msgid "Page Builder External CSS Method"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:302
+#: includes/class-eosite-cled-qa.php:303
 msgid "Clean native theme CSS output."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:303
+#: includes/class-eosite-cled-qa.php:304
 msgid "Set CSS Print Method to External File for browser caching."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:311
+#: includes/class-eosite-cled-qa.php:312
 msgid "Site Icon / Favicon Configured"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:313
+#: includes/class-eosite-cled-qa.php:314
 msgid "Site Icon assigned cleanly."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:313
+#: includes/class-eosite-cled-qa.php:314
 msgid "No WordPress Site Icon set."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:314
+#: includes/class-eosite-cled-qa.php:315
 msgid "Upload a 512x512 square icon under Settings -> General -> Site Icon."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:323
+#: includes/class-eosite-cled-qa.php:324
 msgid "Sample \"Hello world!\" Post Removed"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:325
+#: includes/class-eosite-cled-qa.php:326
 msgid "No published Hello World filler post."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:325
+#: includes/class-eosite-cled-qa.php:326
 msgid "Default Hello World post is still published!"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:326
+#: includes/class-eosite-cled-qa.php:327
 msgid "Trash or delete the default \"Hello world!\" post before launch."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:347
+#: includes/class-eosite-cled-qa.php:348
 msgid "Featured Images on Recent Content"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:349
+#: includes/class-eosite-cled-qa.php:350
 msgid "All sampled posts/pages declare thumbnails."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:350
+#: includes/class-eosite-cled-qa.php:351
 msgid "Assign 1200x630 featured images for Open Graph sharing."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:358
+#: includes/class-eosite-cled-qa.php:359
 msgid "Unused Themes Kept Minimal (<= 3)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:361
+#: includes/class-eosite-cled-qa.php:362
 msgid "%d installed themes detected."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:362
+#: includes/class-eosite-cled-qa.php:363
 msgid "Keep only the active theme plus one default fallback theme."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:373
+#: includes/class-eosite-cled-qa.php:374
 msgid "Post Revisions Footprint (< 500)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:376
+#: includes/class-eosite-cled-qa.php:377
 msgid "%d stored post revisions."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:377
+#: includes/class-eosite-cled-qa.php:378
 msgid "Limit WP_POST_REVISIONS to 5 in wp-config.php."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:386
+#: includes/class-eosite-cled-qa.php:387
 msgid "Timezone & Next-Gen Image Codec Ready"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:389
+#: includes/class-eosite-cled-qa.php:390
 msgid "Select a named city timezone in Settings -> General."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:473
+#: includes/class-eosite-cled-qa.php:474
 msgid "No valid recipient email address found."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:487
+#: includes/class-eosite-cled-qa.php:488
 msgid "wp_mail() accepted test email for %s."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:488
+#: includes/class-eosite-cled-qa.php:489
 msgid "wp_mail() returned false — configure SMTP before launch."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:627
+#: includes/class-eosite-cled-qa.php:628
 msgid "PageSpeed Insights API returned a non-200 or rate-limited response."
 msgstr ""
