@@ -3,7 +3,7 @@
  * Plugin Name:       EOSITE CareLedger – Agency Client Reports & Launch QA
  * Plugin URI:        https://eosite.com/open-source/
  * Description:       Unified WordPress agency maintenance & pre-launch QA suite: white-label Client PDF Maintenance Reports, automatic Core/Plugin/Theme update ledger, 25-point Pre-Launch QA Flight Deck with Launch Certificates, 404 monitor with Apache/Nginx 301 exporter, PHP debug.log tail, and global WP-Admin Cmd+K Spotlight palette.
- * Version:           2.5.0
+ * Version:           2.6.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Abdullah Al Shoyeb
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EOSITE_CLED_VERSION', '2.5.0' );
+define( 'EOSITE_CLED_VERSION', '2.6.0' );
 define( 'EOSITE_CLED_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EOSITE_CLED_URL', plugin_dir_url( __FILE__ ) );
 define( 'EOSITE_CLED_BASENAME', plugin_basename( __FILE__ ) );

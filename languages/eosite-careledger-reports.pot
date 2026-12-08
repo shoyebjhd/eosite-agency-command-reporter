@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: EOSITE CareLedger – Agency Client Reports & Launch QA 2.5.0\n"
+"Project-Id-Version: EOSITE CareLedger – Agency Client Reports & Launch QA 2.6.0\n"
 "Report-Msgid-Bugs-To: https://eosite.com/open-source/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -193,143 +193,167 @@ msgstr ""
 msgid "Auto-email monthly maintenance summary (1st of each month)"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:231
+#: includes/class-eosite-cled-admin.php:224
+msgid "Export Blueprint JSON"
+msgstr ""
+
+#: includes/class-eosite-cled-admin.php:225
+msgid "Import Blueprint"
+msgstr ""
+
+#: includes/class-eosite-cled-admin.php:228
+msgid "Paste CareLedger agency brand/QA blueprint JSON..."
+msgstr ""
+
+#: includes/class-eosite-cled-admin.php:229
+msgid "Apply Blueprint JSON"
+msgstr ""
+
+#: includes/class-eosite-cled-admin.php:237
 msgid "Monthly WordPress Maintenance & Readiness Report"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:240
+#: includes/class-eosite-cled-admin.php:246
 msgid "Launch QA Score"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:241
+#: includes/class-eosite-cled-admin.php:247
 msgid "WordPress Core"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:242
+#: includes/class-eosite-cled-admin.php:248
 msgid "PHP Runtime"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:243
+#: includes/class-eosite-cled-admin.php:249
 msgid "Active Plugins"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:245
+#: includes/class-eosite-cled-admin.php:253
+msgid "Connected EOSITE Stack Health"
+msgstr ""
+
+#: includes/class-eosite-cled-admin.php:260
 msgid "Chronological Update Audit Ledger"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:248
+#: includes/class-eosite-cled-admin.php:263
 msgid "Date (UTC)"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:248
+#: includes/class-eosite-cled-admin.php:263
 msgid "Component Update"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:248
+#: includes/class-eosite-cled-admin.php:263
 msgid "Actor"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:251
+#: includes/class-eosite-cled-admin.php:266
 msgid "All WordPress core, plugin, and theme updates will be recorded here automatically."
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:270
+#: includes/class-eosite-cled-admin.php:285
 msgid "25-Point Pre-Launch QA Flight Deck"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:272
+#: includes/class-eosite-cled-admin.php:287
 msgid "Test wp_mail() SMTP"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:273
+#: includes/class-eosite-cled-admin.php:288
 msgid "Probe Live HTML & SSL"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:274
+#: includes/class-eosite-cled-admin.php:289
+msgid "Scan Internal Links"
+msgstr ""
+
+#: includes/class-eosite-cled-admin.php:290
 msgid "Copy Certificate Markdown"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:279
+#: includes/class-eosite-cled-admin.php:295
 msgid "All 25 Checks"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:280
+#: includes/class-eosite-cled-admin.php:296
 msgid "Failures"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:281
+#: includes/class-eosite-cled-admin.php:297
 msgid "Warnings"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:282
+#: includes/class-eosite-cled-admin.php:298
 msgid "Passed"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:286
+#: includes/class-eosite-cled-admin.php:302
 msgid "Category"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:286
+#: includes/class-eosite-cled-admin.php:302
 msgid "Flight Check"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:286
+#: includes/class-eosite-cled-admin.php:302
 msgid "Status"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:286
+#: includes/class-eosite-cled-admin.php:302
 msgid "Result & Remediation"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:297
+#: includes/class-eosite-cled-admin.php:313
 msgid "Fix:"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:309
+#: includes/class-eosite-cled-admin.php:325
 msgid "Manual Agency Sign-Off (Included in Launch Certificate)"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:310
+#: includes/class-eosite-cled-admin.php:326
 msgid "Save Sign-Off"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:326
+#: includes/class-eosite-cled-admin.php:342
 msgid "404 Broken URL Monitor & 301 Exporter"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:328
+#: includes/class-eosite-cled-admin.php:344
 msgid "Copy .htaccess 301s"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:329
+#: includes/class-eosite-cled-admin.php:345
 msgid "Copy Nginx 301s"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:330
+#: includes/class-eosite-cled-admin.php:346
 msgid "Clear Log"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:335
+#: includes/class-eosite-cled-admin.php:351
 msgid "Missing Path"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:335
+#: includes/class-eosite-cled-admin.php:351
 msgid "Hits"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:335
+#: includes/class-eosite-cled-admin.php:351
 msgid "Last Seen"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:338
+#: includes/class-eosite-cled-admin.php:354
 msgid "No broken 404 paths recorded yet."
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:356
+#: includes/class-eosite-cled-admin.php:372
 msgid "WP_CONTENT_DIR / debug.log Tail (Last 35 Lines)"
 msgstr ""
 
-#: includes/class-eosite-cled-admin.php:358
+#: includes/class-eosite-cled-admin.php:374
 msgid "Clean — no debug.log file or PHP log entries detected."
 msgstr ""
 
@@ -345,12 +369,44 @@ msgstr ""
 msgid "Configure a valid client recipient email first."
 msgstr ""
 
-#: includes/class-eosite-cled-ledger.php:142
+#: includes/class-eosite-cled-ledger.php:148
 msgid "Monthly client digest emailed to %s."
 msgstr ""
 
-#: includes/class-eosite-cled-ledger.php:143
+#: includes/class-eosite-cled-ledger.php:149
 msgid "wp_mail() failed to deliver digest. Check SMTP configuration."
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:309
+msgid "Bastion Security"
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:318
+msgid "Autoload Budget"
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:328
+msgid "ImageForge Media"
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:335
+msgid "Ready"
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:338
+msgid "WooCommerce Checkout"
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:373
+msgid "Invalid CareLedger JSON blueprint."
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:380
+msgid "JSON blueprint belongs to a different plugin."
+msgstr ""
+
+#: includes/class-eosite-cled-ledger.php:403
+msgid "CareLedger agency brand & QA blueprint imported."
 msgstr ""
 
 #: includes/class-eosite-cled-qa.php:24

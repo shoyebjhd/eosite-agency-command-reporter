@@ -4,7 +4,7 @@ Tags: client reports, agency, pre-launch checklist, 404 monitor, command palette
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,11 @@ Uninstalling removes all `eosite_cled_*` options and unschedules `eosite_cled_mo
 
 == Changelog ==
 
+= 2.6.0 =
+* Added **EOSITE Stack Telemetry Bridge** (`get_ecosystem_telemetry()`) aggregating live status from active sibling EOSITE plugins (Bastion Security, Autoload Profiler, ImageForge, StoreProbe) into white-label client reports and monthly digests.
+* Added **Internal Broken Link Auditor** (`POST /eosite-cled/v1/broken-links` + `wp eosite-cled broken-links`) scanning published posts/pages for 4xx/dead internal links.
+* Added **Agency Blueprint JSON Export/Import** (`GET/POST /eosite-cled/v1/blueprint`) for instant multi-site brand & QA setup portability.
+
 = 2.5.0 =
 * Added **Scheduled Monthly Client Digest Email** (`eosite_cled_monthly_digest` WP-Cron) with recipient configuration and instant **Send Digest Now** button (`POST /eosite-cled/v1/send-digest`).
 * Added **1-Click `wp_mail()` SMTP Deliverability Test** inside the 25-Point Launch QA tab (`POST /eosite-cled/v1/test-mail`) with `wp_mail_failed` diagnostic reporting.
@@ -103,6 +108,9 @@ Uninstalling removes all `eosite_cled_*` options and unschedules `eosite_cled_mo
 * Separate legacy CareLedger and LaunchGate prototypes.
 
 == Upgrade Notice ==
+
+= 2.6.0 =
+Adds cross-plugin EOSITE suite telemetry in white-label reports, an internal broken link auditor, and portable JSON brand/QA blueprint import/export.
 
 = 2.5.0 =
 Adds Automated Monthly Client Digest Emails, a 1-click wp_mail() SMTP deliverability test in Launch QA, and SplFileObject debug.log reading with full WordPress 7.1 compatibility.

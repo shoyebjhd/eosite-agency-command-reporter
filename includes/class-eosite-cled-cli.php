@@ -44,4 +44,18 @@ class Eosite_Cled_Cli {
 		update_option( EOSITE_CLED_OPT_404S, array(), false );
 		WP_CLI::success( 'CareLedger 404 log cleared.' );
 	}
+
+	/**
+	 * Scan recent published posts/pages for broken internal links.
+	 *
+	 * ## EXAMPLES
+	 *     wp eosite-cled broken-links
+	 */
+	public function broken_links() {
+		$res = Eosite_Cled_Qa::scan_internal_links( 40 );
+		WP_CLI::log( sprintf( 'Scanned %d posts (%d internal links checked, %d HTTP probed). Broken found: %d', $res['scanned_posts'], $res['checked_links'], $res['http_probed'], count( $res['broken'] ) ) );
+		foreach ( $res['broken'] as $b ) {
+			WP_CLI::warning( sprintf( '#%d (%s) -> HTTP %d %s', $b['post_id'], $b['post_title'], $b['status'], $b['url'] ) );
+		}
+	}
 }

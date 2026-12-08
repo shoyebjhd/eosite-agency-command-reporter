@@ -116,9 +116,14 @@ class Eosite_Cled_Ledger {
 		$qa      = Eosite_Cled_Qa::run_checks( false );
 		$ledger  = get_option( EOSITE_CLED_OPT_UPDATES, array() );
 		$hits    = get_option( EOSITE_CLED_OPT_404S, array() );
+		$eco     = self::get_ecosystem_telemetry();
+		$eco_str = '';
+		foreach ( $eco as $item ) {
+			$eco_str .= sprintf( "- %s: %s\n", $item['label'], $item['value'] );
+		}
 		$subject = sprintf( '[%s] Monthly WordPress Maintenance Report — %s (%s)', $brand['agency_name'], $brand['client_name'], gmdate( 'F Y' ) );
 		$body    = sprintf(
-			"%s — Monthly Maintenance & Launch Readiness Summary\nClient: %s (%s)\n\nLaunch Readiness Score: %d%% (%d PASS / %d WARN / %d FAIL)\nWordPress Core: %s | PHP: %s\nRecorded Updates: %d | Open 404 Paths: %d\n\nExecutive Note:\n%s\n",
+			"%s — Monthly Maintenance & Launch Readiness Summary\nClient: %s (%s)\n\nLaunch Readiness Score: %d%% (%d PASS / %d WARN / %d FAIL)\nWordPress Core: %s | PHP: %s\nRecorded Updates: %d | Open 404 Paths: %d\n%s\nExecutive Note:\n%s\n",
 			$brand['agency_name'],
 			$brand['client_name'],
 			home_url( '/' ),
@@ -130,6 +135,7 @@ class Eosite_Cled_Ledger {
 			PHP_VERSION,
 			is_array( $ledger ) ? count( $ledger ) : 0,
 			is_array( $hits ) ? count( $hits ) : 0,
+			'' !== $eco_str ? "\nConnected EOSITE Telemetry:\n" . $eco_str : '',
 			$brand['exec_note']
 		);
 
@@ -284,5 +290,117 @@ class Eosite_Cled_Ledger {
 			)
 		);
 		return array_slice( $lines, -35 );
+	}
+
+	/**
+	 * Aggregate live metrics from active sibling EOSITE plugins with zero hard coupling.
+	 *
+	 * @return array<int, array<string, string>>
+	 */
+	public static function get_ecosystem_telemetry() {
+		$items = array();
+
+		if ( class_exists( 'Eosite_Bstn_Scanner' ) && class_exists( 'Eosite_Bstn_Firewall' ) ) {
+			$sc      = Eosite_Bstn_Scanner::get_hardening_scorecard( Eosite_Bstn_Firewall::get_settings() );
+			$last    = get_option( 'eosite_bstn_last_scan', array() );
+			$finds   = ( is_array( $last ) && ! empty( $last['findings'] ) ) ? count( $last['findings'] ) : 0;
+			$items[] = array(
+				'slug'  => 'eosite-bastion-security',
+				'label' => __( 'Bastion Security', 'eosite-careledger-reports' ),
+				'value' => sprintf( '%d%% Hardened (%d Findings)', absint( $sc['score'] ?? 0 ), $finds ),
+			);
+		}
+
+		if ( class_exists( 'Eosite_Apf_Profiler' ) ) {
+			$st      = Eosite_Apf_Profiler::measure_autoload( 5 );
+			$items[] = array(
+				'slug'  => 'eosite-autoload-profiler',
+				'label' => __( 'Autoload Budget', 'eosite-careledger-reports' ),
+				'value' => sprintf( '%s KB (Score %d/100)', (string) ( $st['total_kb'] ?? '0' ), absint( $st['score'] ?? 0 ) ),
+			);
+		}
+
+		if ( class_exists( 'Eosite_Lio_Engine' ) ) {
+			$lio_cfg = get_option( 'eosite_lio_settings', array() );
+			$fmt     = ( is_array( $lio_cfg ) && ! empty( $lio_cfg['format'] ) ) ? strtoupper( (string) $lio_cfg['format'] ) : 'WEBP/AVIF';
+			$items[] = array(
+				'slug'  => 'eosite-local-image-optimizer',
+				'label' => __( 'ImageForge Media', 'eosite-careledger-reports' ),
+				'value' => sprintf( 'Local %s Active', $fmt ),
+			);
+		}
+
+		if ( class_exists( 'Eosite_Wcsp_Probe' ) ) {
+			$wc_last = get_option( 'eosite_wcsp_last_result', array() );
+			$wc_sc   = ( is_array( $wc_last ) && isset( $wc_last['score'] ) ) ? absint( $wc_last['score'] ) . '%' : __( 'Ready', 'eosite-careledger-reports' );
+			$items[] = array(
+				'slug'  => 'eosite-storeprobe-for-woocommerce',
+				'label' => __( 'WooCommerce Checkout', 'eosite-careledger-reports' ),
+				'value' => $wc_sc,
+			);
+		}
+
+		return $items;
+	}
+
+	/**
+	 * Export white-label brand, digest schedule & QA sign-off blueprint as JSON array.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function export_blueprint() {
+		$manual = get_option( EOSITE_CLED_OPT_MANUAL_QA, array() );
+		return array(
+			'plugin'      => 'eosite-careledger-reports',
+			'version'     => EOSITE_CLED_VERSION,
+			'exported_at' => gmdate( 'c' ),
+			'brand'       => self::get_brand(),
+			'manual_qa'   => is_array( $manual ) ? $manual : array(),
+		);
+	}
+
+	/**
+	 * Validate and import CareLedger blueprint JSON payload.
+	 *
+	 * @param array<string, mixed> $payload Decoded JSON array.
+	 * @return array<string, mixed>
+	 */
+	public static function import_blueprint( $payload ) {
+		if ( ! is_array( $payload ) || empty( $payload ) ) {
+			return array(
+				'ok'      => false,
+				'code'    => 400,
+				'message' => __( 'Invalid CareLedger JSON blueprint.', 'eosite-careledger-reports' ),
+			);
+		}
+		if ( isset( $payload['plugin'] ) && 'eosite-careledger-reports' !== (string) $payload['plugin'] ) {
+			return array(
+				'ok'      => false,
+				'code'    => 400,
+				'message' => __( 'JSON blueprint belongs to a different plugin.', 'eosite-careledger-reports' ),
+			);
+		}
+		$brand_in = isset( $payload['brand'] ) && is_array( $payload['brand'] ) ? $payload['brand'] : $payload;
+		$clean    = self::sanitize_brand( $brand_in );
+		update_option( EOSITE_CLED_OPT_BRAND, $clean, false );
+		self::sync_digest_cron( $clean );
+
+		if ( isset( $payload['manual_qa'] ) && is_array( $payload['manual_qa'] ) ) {
+			$allowed = array_keys( Eosite_Cled_Qa::get_manual_checklist() );
+			$saved   = array();
+			foreach ( $allowed as $k ) {
+				if ( ! empty( $payload['manual_qa'][ $k ] ) ) {
+					$saved[ $k ] = 1;
+				}
+			}
+			update_option( EOSITE_CLED_OPT_MANUAL_QA, $saved, false );
+		}
+
+		return array(
+			'ok'      => true,
+			'code'    => 200,
+			'brand'   => $clean,
+			'message' => __( 'CareLedger agency brand & QA blueprint imported.', 'eosite-careledger-reports' ),
+		);
 	}
 }

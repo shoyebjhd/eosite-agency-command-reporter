@@ -221,6 +221,12 @@ class Eosite_Cled_Admin {
 							<span><?php esc_html_e( 'Auto-email monthly maintenance summary (1st of each month)', 'eosite-careledger-reports' ); ?></span>
 						</label>
 						<input type="email" id="eosite-cled-digest-email" value="<?php echo esc_attr( (string) ( $brand['digest_email'] ?? '' ) ); ?>" placeholder="client@example.com" style="border:1px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:12.5px;min-width:240px;">
+						<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-export-bp"><?php esc_html_e( 'Export Blueprint JSON', 'eosite-careledger-reports' ); ?></button>
+						<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-toggle-imp"><?php esc_html_e( 'Import Blueprint', 'eosite-careledger-reports' ); ?></button>
+					</div>
+					<div id="eosite-cled-imp-box" style="margin-top:10px;" hidden>
+						<textarea id="eosite-cled-bp-textarea" rows="3" style="width:100%;font-family:monospace;font-size:12px;margin-bottom:6px;" placeholder="<?php esc_attr_e( 'Paste CareLedger agency brand/QA blueprint JSON...', 'eosite-careledger-reports' ); ?>"></textarea>
+						<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-import-bp"><?php esc_html_e( 'Apply Blueprint JSON', 'eosite-careledger-reports' ); ?></button>
 					</div>
 				</div>
 
@@ -242,6 +248,15 @@ class Eosite_Cled_Admin {
 						<div><span><?php esc_html_e( 'PHP Runtime', 'eosite-careledger-reports' ); ?></span><strong><?php echo esc_html( PHP_VERSION ); ?></strong></div>
 						<div><span><?php esc_html_e( 'Active Plugins', 'eosite-careledger-reports' ); ?></span><strong><?php echo count( $active ) . ' / ' . count( $plugins ); ?></strong></div>
 					</div>
+					<?php $eco_items = Eosite_Cled_Ledger::get_ecosystem_telemetry(); ?>
+					<?php if ( ! empty( $eco_items ) ) : ?>
+						<h3><?php esc_html_e( 'Connected EOSITE Stack Health', 'eosite-careledger-reports' ); ?></h3>
+						<div class="eosite-cled-sheet-stats">
+							<?php foreach ( $eco_items as $ei ) : ?>
+								<div><span><?php echo esc_html( $ei['label'] ); ?></span><strong><?php echo esc_html( $ei['value'] ); ?></strong></div>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
 					<h3><?php esc_html_e( 'Chronological Update Audit Ledger', 'eosite-careledger-reports' ); ?></h3>
 					<div class="eosite-cled-table-wrap">
 						<table class="eosite-cled-table">
@@ -271,6 +286,7 @@ class Eosite_Cled_Admin {
 						<div class="eosite-cled-row-actions">
 							<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-test-mail-btn"><?php esc_html_e( 'Test wp_mail() SMTP', 'eosite-careledger-reports' ); ?></button>
 							<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-dom-probe-btn"><?php esc_html_e( 'Probe Live HTML & SSL', 'eosite-careledger-reports' ); ?></button>
+							<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-broken-links-btn"><?php esc_html_e( 'Scan Internal Links', 'eosite-careledger-reports' ); ?></button>
 							<button type="button" class="eosite-cled-btn-sm eosite-cled-copy" data-copy="<?php echo esc_attr( $md_cert ); ?>"><?php esc_html_e( 'Copy Certificate Markdown', 'eosite-careledger-reports' ); ?></button>
 						</div>
 					</div>

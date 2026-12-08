@@ -93,6 +93,43 @@ class Eosite_Cled_Rest {
 				'permission_callback' => array( __CLASS__, 'can_manage' ),
 			)
 		);
+
+		register_rest_route(
+			'eosite-cled/v1',
+			'/broken-links',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'scan_broken_links' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+			)
+		);
+
+		register_rest_route(
+			'eosite-cled/v1',
+			'/ecosystem',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( __CLASS__, 'get_ecosystem' ),
+				'permission_callback' => array( __CLASS__, 'can_manage' ),
+			)
+		);
+
+		register_rest_route(
+			'eosite-cled/v1',
+			'/blueprint',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( __CLASS__, 'get_blueprint' ),
+					'permission_callback' => array( __CLASS__, 'can_manage' ),
+				),
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( __CLASS__, 'import_blueprint' ),
+					'permission_callback' => array( __CLASS__, 'can_manage' ),
+				),
+			)
+		);
 	}
 
 	/**
@@ -178,5 +215,51 @@ class Eosite_Cled_Rest {
 		$params = $request->get_json_params();
 		$to     = is_array( $params ) && isset( $params['email'] ) ? (string) $params['email'] : '';
 		return rest_ensure_response( Eosite_Cled_Qa::test_mail_delivery( $to ) );
+	}
+
+	/**
+	 * POST /broken-links
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function scan_broken_links() {
+		return rest_ensure_response( Eosite_Cled_Qa::scan_internal_links( 40 ) );
+	}
+
+	/**
+	 * GET /ecosystem
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function get_ecosystem() {
+		return rest_ensure_response(
+			array(
+				'items' => Eosite_Cled_Ledger::get_ecosystem_telemetry(),
+			)
+		);
+	}
+
+	/**
+	 * GET /blueprint
+	 *
+	 * @return WP_REST_Response
+	 */
+	public static function get_blueprint() {
+		return rest_ensure_response( Eosite_Cled_Ledger::export_blueprint() );
+	}
+
+	/**
+	 * POST /blueprint
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @return WP_REST_Response
+	 */
+	public static function import_blueprint( WP_REST_Request $request ) {
+		$params  = (array) $request->get_json_params();
+		$payload = isset( $params['payload'] ) && is_string( $params['payload'] )
+			? json_decode( $params['payload'], true )
+			: $params;
+		$res     = Eosite_Cled_Ledger::import_blueprint( is_array( $payload ) ? $payload : array() );
+		return new WP_REST_Response( $res, (int) $res['code'] );
 	}
 }

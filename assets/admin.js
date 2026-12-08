@@ -170,4 +170,57 @@
 			});
 		});
 	}
+
+	var brokenBtn = document.getElementById('eosite-cled-broken-links-btn');
+	if (brokenBtn) {
+		brokenBtn.addEventListener('click', function () {
+			showToast(cfg.i18n.probing);
+			api('broken-links', {}).then(function (res) {
+				var pre = document.getElementById('eosite-cled-dom-output');
+				if (pre) {
+					pre.hidden = false;
+					pre.textContent = JSON.stringify(res, null, 2);
+				}
+			}).catch(function () { showToast(cfg.i18n.error); });
+		});
+	}
+
+	var expBpBtn = document.getElementById('eosite-cled-export-bp');
+	if (expBpBtn) {
+		expBpBtn.addEventListener('click', function () {
+			window.fetch(cfg.restUrl + 'blueprint', {
+				method: 'GET',
+				headers: { 'X-WP-Nonce': cfg.nonce }
+			}).then(function (r) { return r.json(); }).then(function (res) {
+				var box = document.getElementById('eosite-cled-imp-box');
+				var ta = document.getElementById('eosite-cled-bp-textarea');
+				if (box) { box.hidden = false; }
+				if (ta) { ta.value = JSON.stringify(res, null, 2); }
+				if (navigator.clipboard) {
+					navigator.clipboard.writeText(JSON.stringify(res, null, 2)).catch(function () {});
+				}
+				showToast(cfg.i18n.copied);
+			}).catch(function () { showToast(cfg.i18n.error); });
+		});
+	}
+
+	var togImpBtn = document.getElementById('eosite-cled-toggle-imp');
+	if (togImpBtn) {
+		togImpBtn.addEventListener('click', function () {
+			var box = document.getElementById('eosite-cled-imp-box');
+			if (box) { box.hidden = !box.hidden; }
+		});
+	}
+
+	var impBpBtn = document.getElementById('eosite-cled-import-bp');
+	if (impBpBtn) {
+		impBpBtn.addEventListener('click', function () {
+			var ta = document.getElementById('eosite-cled-bp-textarea');
+			if (!ta || !ta.value.trim()) { return; }
+			api('blueprint', { payload: ta.value.trim() }).then(function (res) {
+				showToast(String((res && res.message) || cfg.i18n.brandSaved));
+				window.setTimeout(function () { window.location.reload(); }, 550);
+			}).catch(function () { showToast(cfg.i18n.error); });
+		});
+	}
 })();

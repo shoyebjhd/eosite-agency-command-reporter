@@ -517,4 +517,83 @@ class Eosite_Cled_Qa {
 		}
 		return implode( "\n", $lines );
 	}
+
+	/**
+	 * Scan recent published posts/pages for broken internal hyperlinks cleanly.
+	 *
+	 * @param int $post_limit Max posts to inspect.
+	 * @return array<string, mixed>
+	 */
+	public static function scan_internal_links( $post_limit = 40 ) {
+		$post_limit = max( 1, min( 60, absint( $post_limit ) ) );
+		$posts      = get_posts(
+			array(
+				'post_type'      => array( 'post', 'page' ),
+				'post_status'    => 'publish',
+				'posts_per_page' => $post_limit,
+				'orderby'        => 'modified',
+				'order'          => 'DESC',
+			)
+		);
+		$home_host  = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+		$broken     = array();
+		$checked    = 0;
+		$http_count = 0;
+
+		foreach ( (array) $posts as $p ) {
+			if ( ! is_object( $p ) || empty( $p->post_content ) ) {
+				continue;
+			}
+			if ( ! preg_match_all( '/<a\b[^>]+href=["\']([^"\'#]+)["\']/i', (string) $p->post_content, $matches ) ) {
+				continue;
+			}
+			foreach ( $matches[1] as $raw_url ) {
+				$href = trim( (string) $raw_url );
+				if ( '' === $href || 0 === stripos( $href, 'mailto:' ) || 0 === stripos( $href, 'tel:' ) || 0 === stripos( $href, 'javascript:' ) ) {
+					continue;
+				}
+				if ( 0 === strpos( $href, '/' ) && 0 !== strpos( $href, '//' ) ) {
+					$full = home_url( $href );
+				} elseif ( 0 === stripos( $href, 'http' ) ) {
+					$host = strtolower( (string) wp_parse_url( $href, PHP_URL_HOST ) );
+					if ( $host !== $home_host ) {
+						continue;
+					}
+					$full = $href;
+				} else {
+					continue;
+				}
+
+				++$checked;
+				$clean_path = (string) wp_parse_url( $full, PHP_URL_PATH );
+				if ( '/' === $clean_path || '' === $clean_path ) {
+					continue;
+				}
+				if ( function_exists( 'url_to_postid' ) && url_to_postid( $full ) > 0 ) {
+					continue;
+				}
+				if ( $http_count >= 15 ) {
+					continue;
+				}
+				++$http_count;
+				$rsp  = wp_safe_remote_head( $full, array( 'timeout' => 4, 'redirection' => 2 ) );
+				$code = is_wp_error( $rsp ) ? 0 : (int) wp_remote_retrieve_response_code( $rsp );
+				if ( $code >= 400 || 0 === $code ) {
+					$broken[] = array(
+						'post_id'    => (int) $p->ID,
+						'post_title' => sanitize_text_field( (string) ( $p->post_title ?? '' ) ),
+						'url'        => esc_url_raw( $full ),
+						'status'     => $code,
+					);
+				}
+			}
+		}
+
+		return array(
+			'scanned_posts' => count( (array) $posts ),
+			'checked_links' => $checked,
+			'http_probed'   => $http_count,
+			'broken'        => $broken,
+		);
+	}
 }
