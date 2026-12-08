@@ -377,350 +377,350 @@ msgstr ""
 msgid "Automated daily off-site backup & staging restore verified"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:69
+#: includes/class-eosite-cled-qa.php:78
 msgid "Search Engine Indexing (blog_public)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:71
+#: includes/class-eosite-cled-qa.php:80
 msgid "Visible to search crawlers (blog_public = 1)."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:71
+#: includes/class-eosite-cled-qa.php:80
 msgid "BLOCKED: \"Discourage search engines\" is enabled!"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:72
+#: includes/class-eosite-cled-qa.php:81
 msgid "Go to Settings -> Reading and uncheck \"Discourage search engines from indexing this site\"."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:82
+#: includes/class-eosite-cled-qa.php:91
 msgid "HTTPS Canonical URLs"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:84
+#: includes/class-eosite-cled-qa.php:93
 msgid "Both siteurl and home enforce HTTPS."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:84
+#: includes/class-eosite-cled-qa.php:93
 msgid "Mixed or plain HTTP canonical URL detected."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:85
+#: includes/class-eosite-cled-qa.php:94
 msgid "Update WordPress Address & Site Address in Settings -> General to https://."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:93
+#: includes/class-eosite-cled-qa.php:102
 msgid "SEO-Friendly Permalinks"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:95
+#: includes/class-eosite-cled-qa.php:104
 msgid "Plain ?p=123 permalinks active."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:96
+#: includes/class-eosite-cled-qa.php:105
 msgid "Select Post name (/%postname%/) in Settings -> Permalinks."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:105
+#: includes/class-eosite-cled-qa.php:114
 msgid "Published Privacy Policy Page"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:107
+#: includes/class-eosite-cled-qa.php:116
 msgid "Privacy Policy page is assigned and published."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:107
+#: includes/class-eosite-cled-qa.php:116
 msgid "No published Privacy Policy assigned."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:108
+#: includes/class-eosite-cled-qa.php:117
 msgid "Assign and publish a Privacy Policy under Settings -> Privacy."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:121
+#: includes/class-eosite-cled-qa.php:130
 msgid "XML Sitemap Endpoint Accessible"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:124
+#: includes/class-eosite-cled-qa.php:133
 msgid "Flush permalinks or verify your SEO plugin XML sitemap rewrite rules."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:139
+#: includes/class-eosite-cled-qa.php:148
 msgid "robots.txt Crawlability Check"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:141
+#: includes/class-eosite-cled-qa.php:150
 msgid "robots.txt responds HTTP 200 without global Disallow: /."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:141
+#: includes/class-eosite-cled-qa.php:150
 msgid "Check robots.txt status or remove root Disallow rule."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:142
+#: includes/class-eosite-cled-qa.php:151
 msgid "Inspect /robots.txt to confirm public posts and assets are crawlable."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:151
+#: includes/class-eosite-cled-qa.php:160
 msgid "Default WordPress Tagline Cleared"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:153
+#: includes/class-eosite-cled-qa.php:162
 msgid "Custom brand tagline configured."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:153
+#: includes/class-eosite-cled-qa.php:162
 msgid "Default \"Just another WordPress site\" tagline still active."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:154
+#: includes/class-eosite-cled-qa.php:163
 msgid "Update Site Tagline under Settings -> General."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:166
+#: includes/class-eosite-cled-qa.php:175
 msgid "wp_options Autoload Size"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:169
+#: includes/class-eosite-cled-qa.php:178
 msgid "%s KB autoloaded (target < 450 KB; WP cap 800 KB)."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:170
+#: includes/class-eosite-cled-qa.php:179
 msgid "Audit heavy wp_options keys and disable autoload on non-critical entries."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:178
+#: includes/class-eosite-cled-qa.php:187
 msgid "Persistent Object Cache (Redis/Memcached)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:180
+#: includes/class-eosite-cled-qa.php:189
 msgid "External object cache active."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:180
+#: includes/class-eosite-cled-qa.php:189
 msgid "No persistent object cache detected."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:181
+#: includes/class-eosite-cled-qa.php:190
 msgid "Enable Redis or Memcached object caching on your production host."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:188
+#: includes/class-eosite-cled-qa.php:197
 msgid "PHP 8.1+ Production Runtime"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:191
+#: includes/class-eosite-cled-qa.php:200
 msgid "Upgrade hosting PHP runtime to 8.2 or 8.3 for faster TTFB."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:199
+#: includes/class-eosite-cled-qa.php:208
 msgid "PHP OPcache Active"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:201
+#: includes/class-eosite-cled-qa.php:210
 msgid "OPcache bytecode caching active."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:201
+#: includes/class-eosite-cled-qa.php:210
 msgid "OPcache not reported active."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:202
+#: includes/class-eosite-cled-qa.php:211
 msgid "Enable opcache.enable=1 in php.ini."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:211
+#: includes/class-eosite-cled-qa.php:220
 msgid "WordPress Memory Limit (>= 256M)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:214
+#: includes/class-eosite-cled-qa.php:223
 msgid "Add define( 'WP_MEMORY_LIMIT', '256M' ); in wp-config.php."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:222
+#: includes/class-eosite-cled-qa.php:231
 msgid "WP_DEBUG_DISPLAY Disabled"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:224
+#: includes/class-eosite-cled-qa.php:233
 msgid "Frontend PHP error display is off."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:224
+#: includes/class-eosite-cled-qa.php:233
 msgid "WP_DEBUG_DISPLAY is true in production!"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:225
+#: includes/class-eosite-cled-qa.php:234
 msgid "Set define( 'WP_DEBUG_DISPLAY', false ); in wp-config.php."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:233
+#: includes/class-eosite-cled-qa.php:242
 msgid "Dashboard File Editor Locked"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:235
+#: includes/class-eosite-cled-qa.php:244
 msgid "DISALLOW_FILE_EDIT is true."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:235
+#: includes/class-eosite-cled-qa.php:244
 msgid "Theme/Plugin PHP editor enabled in wp-admin."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:236
+#: includes/class-eosite-cled-qa.php:245
 msgid "Add define( 'DISALLOW_FILE_EDIT', true ); in wp-config.php."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:244
+#: includes/class-eosite-cled-qa.php:253
 msgid "Non-Default Database Prefix"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:247
+#: includes/class-eosite-cled-qa.php:256
 msgid "Use a custom database table prefix on fresh client deployments."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:255
+#: includes/class-eosite-cled-qa.php:264
 msgid "Default \"admin\" Account Absent"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:257
+#: includes/class-eosite-cled-qa.php:266
 msgid "No username \"admin\" found."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:257
+#: includes/class-eosite-cled-qa.php:266
 msgid "Legacy username \"admin\" exists."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:258
+#: includes/class-eosite-cled-qa.php:267
 msgid "Create a unique administrator login and remove legacy \"admin\"."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:268
+#: includes/class-eosite-cled-qa.php:277
 msgid "Uploads PHP Execution Guard (.htaccess)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:270
+#: includes/class-eosite-cled-qa.php:279
 msgid ".htaccess guard present in uploads."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:270
+#: includes/class-eosite-cled-qa.php:279
 msgid "No .htaccess inside wp-content/uploads."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:271
+#: includes/class-eosite-cled-qa.php:280
 msgid "Block PHP execution in wp-content/uploads via .htaccess or Nginx rule."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:279
+#: includes/class-eosite-cled-qa.php:288
 msgid "XML-RPC Attack Surface Blocked"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:281
+#: includes/class-eosite-cled-qa.php:290
 msgid "XML-RPC filter disabled."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:281
+#: includes/class-eosite-cled-qa.php:290
 msgid "XML-RPC currently enabled."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:282
+#: includes/class-eosite-cled-qa.php:291
 msgid "Disable XML-RPC if Jetpack/mobile XML-RPC clients are not required."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:291
+#: includes/class-eosite-cled-qa.php:300
 msgid "Page Builder External CSS Method"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:293
+#: includes/class-eosite-cled-qa.php:302
 msgid "Clean native theme CSS output."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:294
+#: includes/class-eosite-cled-qa.php:303
 msgid "Set CSS Print Method to External File for browser caching."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:302
+#: includes/class-eosite-cled-qa.php:311
 msgid "Site Icon / Favicon Configured"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:304
+#: includes/class-eosite-cled-qa.php:313
 msgid "Site Icon assigned cleanly."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:304
+#: includes/class-eosite-cled-qa.php:313
 msgid "No WordPress Site Icon set."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:305
+#: includes/class-eosite-cled-qa.php:314
 msgid "Upload a 512x512 square icon under Settings -> General -> Site Icon."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:314
+#: includes/class-eosite-cled-qa.php:323
 msgid "Sample \"Hello world!\" Post Removed"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:316
+#: includes/class-eosite-cled-qa.php:325
 msgid "No published Hello World filler post."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:316
+#: includes/class-eosite-cled-qa.php:325
 msgid "Default Hello World post is still published!"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:317
+#: includes/class-eosite-cled-qa.php:326
 msgid "Trash or delete the default \"Hello world!\" post before launch."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:338
+#: includes/class-eosite-cled-qa.php:347
 msgid "Featured Images on Recent Content"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:340
+#: includes/class-eosite-cled-qa.php:349
 msgid "All sampled posts/pages declare thumbnails."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:341
+#: includes/class-eosite-cled-qa.php:350
 msgid "Assign 1200x630 featured images for Open Graph sharing."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:349
+#: includes/class-eosite-cled-qa.php:358
 msgid "Unused Themes Kept Minimal (<= 3)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:352
+#: includes/class-eosite-cled-qa.php:361
 msgid "%d installed themes detected."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:353
+#: includes/class-eosite-cled-qa.php:362
 msgid "Keep only the active theme plus one default fallback theme."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:364
+#: includes/class-eosite-cled-qa.php:373
 msgid "Post Revisions Footprint (< 500)"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:367
+#: includes/class-eosite-cled-qa.php:376
 msgid "%d stored post revisions."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:368
+#: includes/class-eosite-cled-qa.php:377
 msgid "Limit WP_POST_REVISIONS to 5 in wp-config.php."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:377
+#: includes/class-eosite-cled-qa.php:386
 msgid "Timezone & Next-Gen Image Codec Ready"
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:380
+#: includes/class-eosite-cled-qa.php:389
 msgid "Select a named city timezone in Settings -> General."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:464
+#: includes/class-eosite-cled-qa.php:473
 msgid "No valid recipient email address found."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:478
+#: includes/class-eosite-cled-qa.php:487
 msgid "wp_mail() accepted test email for %s."
 msgstr ""
 
-#: includes/class-eosite-cled-qa.php:479
+#: includes/class-eosite-cled-qa.php:488
 msgid "wp_mail() returned false — configure SMTP before launch."
 msgstr ""

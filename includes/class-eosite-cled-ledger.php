@@ -200,7 +200,7 @@ class Eosite_Cled_Ledger {
 			$uri = sanitize_text_field( (string) $override_uri );
 		}
 
-		if ( '' === $uri || preg_match( '/\.(?:map|env|php|sql|bak|zip)$/i', $uri ) ) {
+		if ( '' === $uri || preg_match( '#^/(?:\.well-known|wp-json)(?:/|$)|\.(?:map|env|php|sql|bak|zip)(?:$|\?)#i', $uri ) ) {
 			return;
 		}
 		$log = get_option( EOSITE_CLED_OPT_404S, array() );
@@ -209,8 +209,11 @@ class Eosite_Cled_Ledger {
 		}
 		$key = md5( $uri );
 		if ( isset( $log[ $key ] ) ) {
-			$log[ $key ]['hits']    = absint( $log[ $key ]['hits'] ) + 1;
-			$log[ $key ]['last_ts'] = gmdate( 'Y-m-d H:i' ) . ' UTC';
+			$entry            = $log[ $key ];
+			$entry['hits']    = absint( $entry['hits'] ) + 1;
+			$entry['last_ts'] = gmdate( 'Y-m-d H:i' ) . ' UTC';
+			unset( $log[ $key ] );
+			$log[ $key ] = $entry;
 		} else {
 			$log[ $key ] = array(
 				'path'    => substr( $uri, 0, 180 ),

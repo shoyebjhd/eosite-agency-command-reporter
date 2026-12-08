@@ -105,9 +105,22 @@
 	}
 
 	document.addEventListener('keydown', function (ev) {
-		if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+		var key = (ev.key || '').toLowerCase();
+		if ((ev.metaKey || ev.ctrlKey) && !ev.altKey && key === 'k') {
+			var isOpen = Boolean(overlay && !overlay.hidden);
+			var target = ev.target;
+			var inBlockEditor = Boolean(document.body && document.body.classList && document.body.classList.contains('block-editor-page'));
+			var inEditable = inBlockEditor || Boolean(
+				target &&
+				target.closest &&
+				target.closest('[contenteditable="true"], [contenteditable=""], input, textarea, select')
+			);
+			// Yield Cmd/Ctrl+K inside Gutenberg or editable controls to native shortcuts unless Shift is held.
+			if (!isOpen && inEditable && !ev.shiftKey) {
+				return;
+			}
 			ev.preventDefault();
-			if (overlay && !overlay.hidden) {
+			if (isOpen) {
 				closeModal();
 			} else {
 				openModal();

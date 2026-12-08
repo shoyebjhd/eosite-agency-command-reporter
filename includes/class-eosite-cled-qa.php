@@ -36,6 +36,15 @@ class Eosite_Cled_Qa {
 	 * @return string
 	 */
 	public static function get_dynamic_sitemap_url() {
+		if ( defined( 'SEOPRESS_VERSION' ) ) {
+			$seopress_toggle = get_option( 'seopress_toggle', array() );
+			$seopress_sm     = get_option( 'seopress_xml_sitemap_option_name', array() );
+			$sm_toggle_on    = ! is_array( $seopress_toggle ) || ! isset( $seopress_toggle['toggle-xml-sitemap'] ) || '1' === (string) $seopress_toggle['toggle-xml-sitemap'];
+			$sm_general_on   = ! is_array( $seopress_sm ) || ! isset( $seopress_sm['seopress_xml_sitemap_general_enable'] ) || '1' === (string) $seopress_sm['seopress_xml_sitemap_general_enable'];
+			if ( $sm_toggle_on && $sm_general_on ) {
+				return home_url( '/sitemaps.xml' );
+			}
+		}
 		if ( function_exists( 'wp_sitemaps_get_server' ) ) {
 			$server = wp_sitemaps_get_server();
 			if ( is_object( $server ) && isset( $server->index ) && method_exists( $server->index, 'get_index_url' ) ) {
