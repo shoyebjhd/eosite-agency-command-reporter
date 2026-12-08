@@ -1,70 +1,119 @@
 (function () {
 	'use strict';
-	if (typeof CLEDGER_CMDK === 'undefined' || !document.body) return;
-	var overlay = document.createElement('div');
-	overlay.id = 'cledger-cmdk';
-	overlay.setAttribute('role', 'dialog');
-	overlay.setAttribute('aria-modal', 'true');
-	overlay.innerHTML = '<div class="cledger-cmdk-box"><input type="text" id="cledger-cmdk-input" autocomplete="off"><div id="cledger-cmdk-list"></div></div>';
-	document.body.appendChild(overlay);
+	if (typeof window.eositeCledCmdk === 'undefined') {
+		return;
+	}
+	var data = window.eositeCledCmdk;
+	var overlay = null;
+	var input = null;
+	var list = null;
+	var filtered = [];
+	var activeIdx = 0;
 
-	var input = document.getElementById('cledger-cmdk-input');
-	var list = document.getElementById('cledger-cmdk-list');
-	input.placeholder = CLEDGER_CMDK.placeholder || 'Search wp-admin...';
-	var cmds = CLEDGER_CMDK.cmds || [];
-	var idx = 0;
+	function ensureModal() {
+		if (overlay) {
+			return;
+		}
+		overlay = document.createElement('div');
+		overlay.className = 'eosite-cled-cmdk-overlay';
+		overlay.hidden = true;
 
-	function render(q) {
-		var term = (q || '').toLowerCase().trim();
-		list.innerHTML = '';
-		var filtered = cmds.filter(function (c) {
-			return !term || (c.label + ' ' + c.cat).toLowerCase().indexOf(term) !== -1;
+		var box = document.createElement('div');
+		box.className = 'eosite-cled-cmdk-box';
+
+		input = document.createElement('input');
+		input.type = 'search';
+		input.className = 'eosite-cled-cmdk-input';
+		input.placeholder = data.placeholder || 'Jump to admin screen...';
+
+		list = document.createElement('ul');
+		list.className = 'eosite-cled-cmdk-list';
+
+		box.appendChild(input);
+		box.appendChild(list);
+		overlay.appendChild(box);
+		document.body.appendChild(overlay);
+
+		overlay.addEventListener('click', function (ev) {
+			if (ev.target === overlay) {
+				closeModal();
+			}
 		});
-		idx = 0;
-		filtered.forEach(function (c, i) {
-			var a = document.createElement('a');
-			a.href = c.url;
-			a.className = 'cledger-cmdk-item' + (i === 0 ? ' is-selected' : '');
-			a.innerHTML = '<span>' + String(c.label) + '</span><span class="cledger-cmdk-cat">' + String(c.cat) + '</span>';
-			list.appendChild(a);
+		input.addEventListener('input', function () {
+			activeIdx = 0;
+			renderList(input.value);
+		});
+		input.addEventListener('keydown', function (ev) {
+			if (ev.key === 'Escape') {
+				closeModal();
+			} else if (ev.key === 'ArrowDown') {
+				ev.preventDefault();
+				activeIdx = Math.min(filtered.length - 1, activeIdx + 1);
+				renderList(input.value);
+			} else if (ev.key === 'ArrowUp') {
+				ev.preventDefault();
+				activeIdx = Math.max(0, activeIdx - 1);
+				renderList(input.value);
+			} else if (ev.key === 'Enter' && filtered[activeIdx]) {
+				ev.preventDefault();
+				window.location.href = filtered[activeIdx].url;
+			}
 		});
 	}
 
-	window.cledgerOpenCmdk = function () {
-		overlay.classList.add('is-open');
+	function renderList(query) {
+		if (!list) {
+			return;
+		}
+		var q = String(query || '').trim().toLowerCase();
+		filtered = (data.cmds || []).filter(function (c) {
+			return !q || (c.label + ' ' + c.cat).toLowerCase().indexOf(q) !== -1;
+		});
+		while (list.firstChild) {
+			list.removeChild(list.firstChild);
+		}
+		filtered.forEach(function (cmd, idx) {
+			var li = document.createElement('li');
+			li.className = 'eosite-cled-cmdk-item' + (idx === activeIdx ? ' is-active' : '');
+			var lbl = document.createElement('span');
+			lbl.textContent = cmd.label;
+			var cat = document.createElement('span');
+			cat.className = 'eosite-cled-cmdk-cat';
+			cat.textContent = cmd.cat;
+			li.appendChild(lbl);
+			li.appendChild(cat);
+			li.addEventListener('click', function () {
+				window.location.href = cmd.url;
+			});
+			list.appendChild(li);
+		});
+	}
+
+	function openModal() {
+		ensureModal();
+		overlay.hidden = false;
 		input.value = '';
-		render('');
-		setTimeout(function () { input.focus(); }, 20);
-	};
+		activeIdx = 0;
+		renderList('');
+		input.focus();
+	}
 
-	document.addEventListener('keydown', function (e) {
-		if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-			e.preventDefault();
-			window.cledgerOpenCmdk();
-		} else if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
-			overlay.classList.remove('is-open');
+	function closeModal() {
+		if (overlay) {
+			overlay.hidden = true;
+		}
+	}
+
+	document.addEventListener('keydown', function (ev) {
+		if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {
+			ev.preventDefault();
+			if (overlay && !overlay.hidden) {
+				closeModal();
+			} else {
+				openModal();
+			}
 		}
 	});
 
-	input.addEventListener('keydown', function (e) {
-		var items = list.querySelectorAll('.cledger-cmdk-item');
-		if (!items.length) return;
-		if (e.key === 'ArrowDown') {
-			e.preventDefault();
-			idx = (idx + 1) % items.length;
-		} else if (e.key === 'ArrowUp') {
-			e.preventDefault();
-			idx = (idx - 1 + items.length) % items.length;
-		} else if (e.key === 'Enter' && items[idx]) {
-			e.preventDefault();
-			window.location.href = items[idx].href;
-			return;
-		} else {
-			return;
-		}
-		items.forEach(function (el, i) { el.classList.toggle('is-selected', i === idx); });
-	});
-
-	overlay.addEventListener('click', function (e) { if (e.target === overlay) overlay.classList.remove('is-open'); });
-	input.addEventListener('input', function () { render(input.value); });
+	window.addEventListener('eosite-cled-open-spotlight', openModal);
 })();

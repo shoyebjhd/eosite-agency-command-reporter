@@ -1,9 +1,17 @@
 <?php
+/**
+ * Uninstall cleanup for EOSITE CareLedger.
+ *
+ * @package Eosite_CareLedger_Reports
+ */
+
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-delete_option( 'eosite_acr_update_ledger' );
-delete_option( 'eosite_acr_404_ring' );
-delete_option( 'eosite_acr_agency_brand' );
-
+wp_clear_scheduled_hook( 'eosite_cled_monthly_digest' );
+delete_option( 'eosite_cled_agency_brand' );
+delete_option( 'eosite_cled_update_ledger' );
+delete_option( 'eosite_cled_404_ring' );
+delete_option( 'eosite_cled_manual_qa' );
+delete_option( 'eosite_cled_last_digest_ym' );

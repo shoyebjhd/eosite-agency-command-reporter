@@ -1,8 +1,8 @@
-#cledger-cmdk{display:none;position:fixed;inset:0;z-index:100050;background:rgba(15,23,42,.68);backdrop-filter:blur(6px);align-items:flex-start;justify-content:center;padding-top:12vh}
-#cledger-cmdk.is-open{display:flex}
-.cledger-cmdk-box{width:min(580px,92vw);background:#0f172a;border:1px solid rgba(165,180,252,.28);border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.48);overflow:hidden;color:#fff}
-#cledger-cmdk-input{width:100%;padding:15px 18px;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:transparent;color:#fff;font-size:15px;outline:none}
-#cledger-cmdk-list{max-height:330px;overflow-y:auto}
-.cledger-cmdk-item{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;color:#e2e8f0;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;font-weight:500}
-.cledger-cmdk-item:hover,.cledger-cmdk-item.is-selected{background:rgba(99,102,241,.28);color:#fff}
-.cledger-cmdk-cat{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.1);color:#c4b5fd;font-weight:600}
+.eosite-cled-cmdk-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, .62); z-index: 100050; display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh; }
+.eosite-cled-cmdk-overlay[hidden] { display: none; }
+.eosite-cled-cmdk-box { width: 100%; max-width: 560px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, .35); border: 1px solid #cbd5e1; }
+.eosite-cled-cmdk-input { width: 100%; border: 0; border-bottom: 1px solid #e2e8f0; padding: 14px 18px; font-size: 14px; outline: none; box-sizing: border-box; }
+.eosite-cled-cmdk-list { max-height: 320px; overflow-y: auto; list-style: none; margin: 0; padding: 6px; }
+.eosite-cled-cmdk-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; color: #0f172a; }
+.eosite-cled-cmdk-item.is-active, .eosite-cled-cmdk-item:hover { background: #eef2ff; color: #3730a3; }
+.eosite-cled-cmdk-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; }

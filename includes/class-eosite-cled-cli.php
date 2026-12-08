@@ -1,0 +1,47 @@
+<?php
+/**
+ * WP-CLI commands for EOSITE CareLedger.
+ *
+ * @package Eosite_CareLedger_Reports
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Class Eosite_Cled_Cli
+ */
+class Eosite_Cled_Cli {
+
+	/**
+	 * Register WP-CLI command namespace.
+	 */
+	public static function init() {
+		if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
+			WP_CLI::add_command( 'eosite-cled', __CLASS__ );
+		}
+	}
+
+	/**
+	 * Run the 25-point Pre-Launch QA audit and print readiness score.
+	 *
+	 * ## EXAMPLES
+	 *     wp eosite-cled qa
+	 */
+	public function qa() {
+		$res = Eosite_Cled_Qa::run_checks( true );
+		WP_CLI::log( sprintf( 'EOSITE CareLedger v%s | Launch Readiness: %d%% (%d PASS / %d WARN / %d FAIL)', EOSITE_CLED_VERSION, $res['score'], $res['pass'], $res['warn'], $res['fail'] ) );
+	}
+
+	/**
+	 * Clear captured 404 broken URL ring log.
+	 *
+	 * ## EXAMPLES
+	 *     wp eosite-cled clear-404
+	 */
+	public function clear_404() {
+		update_option( EOSITE_CLED_OPT_404S, array(), false );
+		WP_CLI::success( 'CareLedger 404 log cleared.' );
+	}
+}
