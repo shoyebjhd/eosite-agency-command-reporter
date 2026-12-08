@@ -206,7 +206,12 @@ class Eosite_Cled_Admin {
 				<div class="eosite-cled-panel eosite-cled-no-print" style="margin-bottom:14px;">
 					<div class="eosite-cled-panel-head">
 						<h2><?php esc_html_e( 'White-Label Client Report Branding & Scheduled Monthly Digest', 'eosite-careledger-reports' ); ?></h2>
-						<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-send-digest"><?php esc_html_e( 'Email Monthly Digest Preview', 'eosite-careledger-reports' ); ?></button>
+						<div class="eosite-cled-row-actions">
+							<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-ping-uptime"><?php esc_html_e( 'Ping Uptime & TTFB', 'eosite-careledger-reports' ); ?></button>
+							<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-fetch-psi"><?php esc_html_e( 'Fetch Live PSI Scores', 'eosite-careledger-reports' ); ?></button>
+							<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-save-snapshot"><?php esc_html_e( 'Archive Month Snapshot', 'eosite-careledger-reports' ); ?></button>
+							<button type="button" class="eosite-cled-btn-sm" id="eosite-cled-send-digest"><?php esc_html_e( 'Email Monthly Digest Preview', 'eosite-careledger-reports' ); ?></button>
+						</div>
 					</div>
 					<div class="eosite-cled-brand-grid">
 						<input type="text" id="eosite-cled-agency" value="<?php echo esc_attr( $brand['agency_name'] ); ?>" placeholder="<?php esc_attr_e( 'Agency Name', 'eosite-careledger-reports' ); ?>">
@@ -247,7 +252,32 @@ class Eosite_Cled_Admin {
 						<div><span><?php esc_html_e( 'WordPress Core', 'eosite-careledger-reports' ); ?></span><strong><?php echo esc_html( get_bloginfo( 'version' ) ); ?></strong></div>
 						<div><span><?php esc_html_e( 'PHP Runtime', 'eosite-careledger-reports' ); ?></span><strong><?php echo esc_html( PHP_VERSION ); ?></strong></div>
 						<div><span><?php esc_html_e( 'Active Plugins', 'eosite-careledger-reports' ); ?></span><strong><?php echo count( $active ) . ' / ' . count( $plugins ); ?></strong></div>
+						<?php $up_sum = Eosite_Cled_Ledger::get_uptime_summary(); ?>
+						<div><span><?php esc_html_e( 'Site Availability', 'eosite-careledger-reports' ); ?></span><strong><?php echo esc_html( $up_sum['availability_pct'] . '% (' . $up_sum['avg_ms'] . 'ms)' ); ?></strong></div>
+						<?php $psi_snap = get_option( EOSITE_CLED_OPT_PSI, array() ); ?>
+						<?php if ( is_array( $psi_snap ) && ! empty( $psi_snap['ok'] ) ) : ?>
+							<div><span><?php esc_html_e( 'PageSpeed (Mobile)', 'eosite-careledger-reports' ); ?></span><strong><?php echo esc_html( 'Perf ' . absint( $psi_snap['performance'] ) . ' · SEO ' . absint( $psi_snap['seo'] ) ); ?></strong></div>
+						<?php endif; ?>
 					</div>
+					<?php $archives = Eosite_Cled_Ledger::get_archived_snapshots(); ?>
+					<?php if ( ! empty( $archives ) ) : ?>
+						<h3><?php esc_html_e( 'Archived Monthly Maintenance Snapshots', 'eosite-careledger-reports' ); ?></h3>
+						<div class="eosite-cled-table-wrap" style="margin-bottom:14px;">
+							<table class="eosite-cled-table">
+								<thead><tr><th><?php esc_html_e( 'Month', 'eosite-careledger-reports' ); ?></th><th><?php esc_html_e( 'QA Score', 'eosite-careledger-reports' ); ?></th><th><?php esc_html_e( 'Availability / TTFB', 'eosite-careledger-reports' ); ?></th><th><?php esc_html_e( 'Updates / 404s', 'eosite-careledger-reports' ); ?></th></tr></thead>
+								<tbody>
+									<?php foreach ( $archives as $arc ) : ?>
+										<tr>
+											<td><code><?php echo esc_html( (string) ( $arc['month'] ?? '' ) ); ?></code></td>
+											<td><strong><?php echo absint( $arc['qa_score'] ?? 0 ); ?>%</strong></td>
+											<td><?php echo esc_html( ( $arc['availability_pct'] ?? 100 ) . '% · ' . absint( $arc['avg_ttfb_ms'] ?? 0 ) . 'ms' ); ?></td>
+											<td><?php echo absint( $arc['updates_count'] ?? 0 ) . ' / ' . absint( $arc['open_404s'] ?? 0 ); ?></td>
+										</tr>
+									<?php endforeach; ?>
+								</tbody>
+							</table>
+						</div>
+					<?php endif; ?>
 					<?php $eco_items = Eosite_Cled_Ledger::get_ecosystem_telemetry(); ?>
 					<?php if ( ! empty( $eco_items ) ) : ?>
 						<h3><?php esc_html_e( 'Connected EOSITE Stack Health', 'eosite-careledger-reports' ); ?></h3>

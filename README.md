@@ -1,23 +1,24 @@
 # EOSITE CareLedger – Agency Client Reports & Launch QA
 
+[![Plugin CI](https://github.com/shoyebjhd/eosite-agency-command-reporter/actions/workflows/ci.yml/badge.svg)](https://github.com/shoyebjhd/eosite-agency-command-reporter/actions/workflows/ci.yml)
 ![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
-![Release v2.6.0](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=flat-square)
+![Release v3.0.0](https://img.shields.io/badge/Release-v3.0.0-6366f1?style=flat-square)
 
-Agency maintenance suite: cross-plugin EOSITE Stack Telemetry Bridge, white-label PDF & email digests, broken link auditor, 25-point QA & Cmd+K.
+Agency maintenance suite: immutable Monthly Report Archives, Uptime & TTFB Monitor, opt-in PSI snapshots, Stack Telemetry Bridge, 25-pt QA & Cmd+K.
 
-- **Direct WordPress Install ZIP (v2.6.0):** [eosite-careledger-reports.zip](https://github.com/shoyebjhd/eosite-agency-command-reporter/releases/latest/download/eosite-careledger-reports.zip)
+- **Direct WordPress Install ZIP (v3.0.0):** [eosite-careledger-reports.zip](https://github.com/shoyebjhd/eosite-agency-command-reporter/releases/latest/download/eosite-careledger-reports.zip)
 - **Try Live in Browser (WordPress Playground):** [Launch Interactive Demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/shoyebjhd/eosite-agency-command-reporter/main/.wordpress-org/blueprints/blueprint.json)
 - **EOSITE Open-Source Hub & Companion Tools:** [https://eosite.com/open-source/#eosite-careledger-reports](https://eosite.com/open-source/#eosite-careledger-reports)
 - **Plugin Slug / Text Domain:** `eosite-careledger-reports`
 - **Author:** [Abdullah Al Shoyeb](https://eosite.com/about/) (`@abdullahalshoyeb` / `@shoyebjhd`)
 
-## Highlights in v2.6.0
+## Highlights in v3.0.0
 
-- New in v2.6.0: **EOSITE Stack Telemetry Bridge** aggregating live Bastion, Autoload Profiler, ImageForge, and StoreProbe stats into client reports & digests
-- New in v2.6.0: **Internal Broken Link Auditor** (`wp eosite-cled broken-links`), **Brand & QA JSON Blueprint Export/Import**, true LRU 404 tracking, and editor-safe `Cmd+K` Spotlight
-- Scheduled Monthly Client Digest Email, 1-Click `wp_mail()` SMTP Test, `@media print` PDF reports, Update Ledger, 25-Point QA Flight Deck & `SplFileObject` debug.log tail
+- New in v3.0.0: **Immutable Monthly Archived Client Report Snapshots** (`GET/POST /eosite-cled/v1/snapshots`), **Automated Hourly Uptime & TTFB Ping Monitor** (`wp eosite-cled uptime-ping`), and opt-in **Google PageSpeed Insights / CWV Snapshot**
+- EOSITE Stack Telemetry Bridge, Internal Broken Link Auditor, Brand/QA JSON blueprints, 25-point Pre-Launch QA Flight Deck, 404 301 exporter & editor-safe `Cmd+K` Spotlight
+- GitHub Actions PHP 7.4–8.3 CI + CORS-safe WordPress Playground live demo blueprint
 - WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation

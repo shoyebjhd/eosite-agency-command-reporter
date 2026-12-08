@@ -58,4 +58,21 @@ class Eosite_Cled_Cli {
 			WP_CLI::warning( sprintf( '#%d (%s) -> HTTP %d %s', $b['post_id'], $b['post_title'], $b['status'], $b['url'] ) );
 		}
 	}
+
+	/**
+	 * Ping homepage and record HTTP availability + TTFB latency.
+	 */
+	public function uptime_ping() {
+		$p = Eosite_Cled_Ledger::run_uptime_ping();
+		$s = Eosite_Cled_Ledger::get_uptime_summary();
+		WP_CLI::log( sprintf( 'Ping HTTP %d (%dms) | Availability: %s%% across %d checks (avg %dms)', $p['code'], $p['ms'], $s['availability_pct'], $s['checks'], $s['avg_ms'] ) );
+	}
+
+	/**
+	 * Save a monthly client report archive snapshot.
+	 */
+	public function snapshot() {
+		$snap = Eosite_Cled_Ledger::save_monthly_snapshot();
+		WP_CLI::success( sprintf( 'Saved CareLedger report archive for %s (QA %d%% | Uptime %s%%).', $snap['month'], $snap['qa_score'], $snap['availability_pct'] ) );
+	}
 }

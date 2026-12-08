@@ -76,6 +76,7 @@ class Eosite_Cled_Ledger {
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'record_upgrade_event' ), 10, 2 );
 		add_action( 'template_redirect', array( __CLASS__, 'record_404_hit' ) );
 		add_action( 'eosite_cled_monthly_digest', array( __CLASS__, 'send_monthly_digest' ) );
+		add_action( 'eosite_cled_uptime_ping', array( __CLASS__, 'run_uptime_ping' ) );
 	}
 
 	/**
@@ -402,5 +403,131 @@ class Eosite_Cled_Ledger {
 			'brand'   => $clean,
 			'message' => __( 'CareLedger agency brand & QA blueprint imported.', 'eosite-careledger-reports' ),
 		);
+	}
+
+	/**
+	 * Ping homepage via wp_safe_remote_get() and append latency/status into 72-entry uptime ring.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function run_uptime_ping() {
+		$start = microtime( true );
+		$resp  = wp_safe_remote_get(
+			home_url( '/' ),
+			array(
+				'timeout'     => 8,
+				'redirection' => 2,
+			)
+		);
+		$ms   = (int) round( ( microtime( true ) - $start ) * 1000 );
+		$code = is_wp_error( $resp ) ? 0 : (int) wp_remote_retrieve_response_code( $resp );
+		$ok   = ( $code >= 200 && $code < 400 );
+
+		$log = get_option( EOSITE_CLED_OPT_UPTIME, array() );
+		if ( ! is_array( $log ) ) {
+			$log = array();
+		}
+		$entry = array(
+			'ts'   => gmdate( 'Y-m-d H:i' ) . ' UTC',
+			'code' => $code,
+			'ms'   => $ms,
+			'ok'   => $ok ? 1 : 0,
+		);
+		$log[] = $entry;
+		if ( count( $log ) > 72 ) {
+			$log = array_slice( $log, -72 );
+		}
+		update_option( EOSITE_CLED_OPT_UPTIME, $log, false );
+		return $entry;
+	}
+
+	/**
+	 * Compute uptime percentage and average TTFB across recorded pings.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function get_uptime_summary() {
+		$log = get_option( EOSITE_CLED_OPT_UPTIME, array() );
+		if ( ! is_array( $log ) || empty( $log ) ) {
+			return array(
+				'checks'           => 0,
+				'availability_pct' => 100.0,
+				'avg_ms'           => 0,
+				'last_code'        => 0,
+				'recent'           => array(),
+			);
+		}
+		$ok_cnt = 0;
+		$sum_ms = 0;
+		foreach ( $log as $r ) {
+			if ( ! empty( $r['ok'] ) ) {
+				++$ok_cnt;
+			}
+			$sum_ms += absint( $r['ms'] ?? 0 );
+		}
+		$total = count( $log );
+		$last  = end( $log );
+		return array(
+			'checks'           => $total,
+			'availability_pct' => round( ( $ok_cnt / max( 1, $total ) ) * 100, 2 ),
+			'avg_ms'           => (int) round( $sum_ms / max( 1, $total ) ),
+			'last_code'        => absint( is_array( $last ) ? ( $last['code'] ?? 0 ) : 0 ),
+			'recent'           => array_slice( $log, -24 ),
+		);
+	}
+
+	/**
+	 * Persist an immutable monthly client report snapshot (capped to 12 months).
+	 *
+	 * @param string $ym Optional YYYY-MM key (defaults to current UTC month).
+	 * @return array<string, mixed>
+	 */
+	public static function save_monthly_snapshot( $ym = '' ) {
+		$key = preg_match( '/^\d{4}-\d{2}$/', (string) $ym ) ? (string) $ym : gmdate( 'Y-m' );
+		$qa  = Eosite_Cled_Qa::run_checks( false );
+		$br  = self::get_brand();
+		$up  = self::get_uptime_summary();
+		$psi = get_option( EOSITE_CLED_OPT_PSI, array() );
+		$led = get_option( EOSITE_CLED_OPT_UPDATES, array() );
+		$h4  = get_option( EOSITE_CLED_OPT_404S, array() );
+
+		$snap = array(
+			'month'            => $key,
+			'captured_at'      => gmdate( 'Y-m-d H:i' ) . ' UTC',
+			'agency_name'      => $br['agency_name'],
+			'client_name'      => $br['client_name'],
+			'qa_score'         => absint( $qa['score'] ),
+			'wp_version'       => (string) get_bloginfo( 'version' ),
+			'php_version'      => PHP_VERSION,
+			'updates_count'    => is_array( $led ) ? count( $led ) : 0,
+			'open_404s'        => is_array( $h4 ) ? count( $h4 ) : 0,
+			'availability_pct' => (float) $up['availability_pct'],
+			'avg_ttfb_ms'      => (int) $up['avg_ms'],
+			'psi'              => is_array( $psi ) ? $psi : array(),
+			'ecosystem'        => self::get_ecosystem_telemetry(),
+			'exec_note'        => $br['exec_note'],
+		);
+
+		$archives = get_option( EOSITE_CLED_OPT_ARCHIVES, array() );
+		if ( ! is_array( $archives ) ) {
+			$archives = array();
+		}
+		$archives[ $key ] = $snap;
+		krsort( $archives );
+		if ( count( $archives ) > 12 ) {
+			$archives = array_slice( $archives, 0, 12, true );
+		}
+		update_option( EOSITE_CLED_OPT_ARCHIVES, $archives, false );
+		return $snap;
+	}
+
+	/**
+	 * Retrieve saved monthly client report archive snapshots.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function get_archived_snapshots() {
+		$archives = get_option( EOSITE_CLED_OPT_ARCHIVES, array() );
+		return is_array( $archives ) ? $archives : array();
 	}
 }

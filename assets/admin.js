@@ -223,4 +223,40 @@
 			}).catch(function () { showToast(cfg.i18n.error); });
 		});
 	}
+
+	var pingBtn = document.getElementById('eosite-cled-ping-uptime');
+	if (pingBtn) {
+		pingBtn.addEventListener('click', function () {
+			api('uptime-ping', {}).then(function (res) {
+				var p = (res && res.ping) || {};
+				showToast('HTTP ' + String(p.code || 0) + ' in ' + String(p.ms || 0) + 'ms');
+				window.setTimeout(function () { window.location.reload(); }, 600);
+			}).catch(function () { showToast(cfg.i18n.error); });
+		});
+	}
+
+	var psiBtn = document.getElementById('eosite-cled-fetch-psi');
+	if (psiBtn) {
+		psiBtn.addEventListener('click', function () {
+			showToast(cfg.i18n.probing);
+			api('psi-snapshot', { strategy: 'mobile' }).then(function (res) {
+				if (res && res.ok) {
+					showToast('PSI Perf ' + String(res.performance) + ' / SEO ' + String(res.seo));
+					window.setTimeout(function () { window.location.reload(); }, 600);
+				} else {
+					showToast(String((res && res.message) || cfg.i18n.error));
+				}
+			}).catch(function () { showToast(cfg.i18n.error); });
+		});
+	}
+
+	var snapBtn = document.getElementById('eosite-cled-save-snapshot');
+	if (snapBtn) {
+		snapBtn.addEventListener('click', function () {
+			api('snapshots', {}).then(function (res) {
+				showToast('Archived snapshot: ' + String((res && res.snapshot && res.snapshot.month) || 'saved'));
+				window.setTimeout(function () { window.location.reload(); }, 600);
+			}).catch(function () { showToast(cfg.i18n.error); });
+		});
+	}
 })();

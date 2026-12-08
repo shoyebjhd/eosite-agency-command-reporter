@@ -596,4 +596,56 @@ class Eosite_Cled_Qa {
 			'broken'        => $broken,
 		);
 	}
+
+	/**
+	 * Fetch opt-in Google PageSpeed Insights v5 Core Web Vitals snapshot for homepage.
+	 *
+	 * @param string $strategy 'mobile' or 'desktop'.
+	 * @param string $api_key  Optional Google PSI API key.
+	 * @return array<string, mixed>
+	 */
+	public static function fetch_psi_snapshot( $strategy = 'mobile', $api_key = '' ) {
+		$strat = in_array( strtolower( (string) $strategy ), array( 'mobile', 'desktop' ), true ) ? strtolower( (string) $strategy ) : 'mobile';
+		$url   = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=' . rawurlencode( home_url( '/' ) )
+			. '&strategy=' . rawurlencode( $strat )
+			. '&category=performance&category=accessibility&category=best-practices&category=seo';
+		$key   = sanitize_text_field( trim( (string) $api_key ) );
+		if ( '' !== $key ) {
+			$url .= '&key=' . rawurlencode( $key );
+		}
+
+		$resp = wp_safe_remote_get( $url, array( 'timeout' => 25 ) );
+		if ( is_wp_error( $resp ) ) {
+			return array( 'ok' => false, 'message' => $resp->get_error_message() );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $resp );
+		$data = json_decode( (string) wp_remote_retrieve_body( $resp ), true );
+		if ( 200 !== $code || ! is_array( $data ) || empty( $data['lighthouseResult']['categories'] ) ) {
+			return array(
+				'ok'      => false,
+				'code'    => $code,
+				'message' => __( 'PageSpeed Insights API returned a non-200 or rate-limited response.', 'eosite-careledger-reports' ),
+			);
+		}
+
+		$cats   = $data['lighthouseResult']['categories'];
+		$audits = (array) ( $data['lighthouseResult']['audits'] ?? array() );
+		$score  = static function ( $k ) use ( $cats ) {
+			return isset( $cats[ $k ]['score'] ) ? (int) round( (float) $cats[ $k ]['score'] * 100 ) : 0;
+		};
+
+		$snap = array(
+			'ok'            => true,
+			'strategy'      => $strat,
+			'captured_at'   => gmdate( 'Y-m-d H:i' ) . ' UTC',
+			'performance'   => $score( 'performance' ),
+			'accessibility' => $score( 'accessibility' ),
+			'best_practices'=> $score( 'best-practices' ),
+			'seo'           => $score( 'seo' ),
+			'lcp'           => sanitize_text_field( (string) ( $audits['largest-contentful-paint']['displayValue'] ?? '' ) ),
+			'cls'           => sanitize_text_field( (string) ( $audits['cumulative-layout-shift']['displayValue'] ?? '' ) ),
+		);
+		update_option( EOSITE_CLED_OPT_PSI, $snap, false );
+		return $snap;
+	}
 }

@@ -4,7 +4,7 @@ Tags: client reports, agency, pre-launch checklist, 404 monitor, command palette
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.6.0
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,9 @@ Authenticated admin REST endpoints live under `eosite-cled/v1` (`/save-brand`, `
 
 ### Privacy & External Services
 
-This plugin runs **100% locally** on your WordPress server. Optional DOM, `robots.txt`, and XML sitemap checks query strictly your own site URLs using `wp_safe_remote_get()` / `wp_safe_remote_head()`. Monthly client digests and SMTP tests dispatch strictly via WordPress core `wp_mail()` to administrator-specified email addresses. Zero data is transmitted to external third-party SaaS services.
+== External services ==
+
+This plugin runs locally on your WordPress server. Optional DOM, uptime, `robots.txt`, and XML sitemap checks query strictly your own site URLs using `wp_safe_remote_get()` / `wp_safe_remote_head()`. When an administrator explicitly clicks **Fetch Live PSI Scores**, the plugin sends your public site homepage URL (`home_url('/')`) to the **Google PageSpeed Insights API v5** (`https://www.googleapis.com/pagespeedonline/v5/runPagespeed`) to retrieve Core Web Vitals scores (governed by [Google APIs Terms of Service](https://developers.google.com/terms) and [Google Privacy Policy](https://policies.google.com/privacy)). Monthly client digests and SMTP tests dispatch strictly via WordPress core `wp_mail()`.
 
 == Installation ==
 
@@ -89,6 +91,11 @@ Uninstalling removes all `eosite_cled_*` options and unschedules `eosite_cled_mo
 
 == Changelog ==
 
+= 3.0.0 =
+* Added **Monthly Archived Client Report Snapshots** (`GET/POST /eosite-cled/v1/snapshots` + `wp eosite-cled snapshot`) storing up to 12 immutable monthly agency health records directly in WP-Admin.
+* Added **Automated Hourly Uptime & TTFB Monitor** (`eosite_cled_uptime_ping` WP-Cron + `POST /eosite-cled/v1/uptime-ping` + `wp eosite-cled uptime-ping`) tracking 72-check availability % and average TTFB ms.
+* Added opt-in **Google PageSpeed Insights / Core Web Vitals Snapshot** (`POST /eosite-cled/v1/psi-snapshot`) embedding Performance, SEO, Accessibility, LCP, and CLS directly inside white-label PDF reports.
+
 = 2.6.0 =
 * Added **EOSITE Stack Telemetry Bridge** (`get_ecosystem_telemetry()`) aggregating live status from active sibling EOSITE plugins (Bastion Security, Autoload Profiler, ImageForge, StoreProbe) into white-label client reports and monthly digests.
 * Added **Internal Broken Link Auditor** (`POST /eosite-cled/v1/broken-links` + `wp eosite-cled broken-links`) scanning published posts/pages for 4xx/dead internal links.
@@ -108,6 +115,9 @@ Uninstalling removes all `eosite_cled_*` options and unschedules `eosite_cled_mo
 * Separate legacy CareLedger and LaunchGate prototypes.
 
 == Upgrade Notice ==
+
+= 3.0.0 =
+Major v3.0 release adding immutable monthly report archives, automated uptime & TTFB monitoring, and opt-in Google PageSpeed Insights snapshots inside client PDF reports.
 
 = 2.6.0 =
 Adds cross-plugin EOSITE suite telemetry in white-label reports, an internal broken link auditor, and portable JSON brand/QA blueprint import/export.
