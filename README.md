@@ -1,7 +1,7 @@
 # EOSITE CareLedger – Agency Client Reports & Launch QA
 
 [![Plugin CI](https://github.com/shoyebjhd/eosite-agency-command-reporter/actions/workflows/ci.yml/badge.svg)](https://github.com/shoyebjhd/eosite-agency-command-reporter/actions/workflows/ci.yml)
-![WordPress 6.2–7.1](https://img.shields.io/badge/WordPress-6.2%E2%80%937.1-21759b?style=flat-square)
+![WordPress 6.2–7.2](https://img.shields.io/badge/WordPress-6.2%E2%80%937.2-21759b?style=flat-square)
 ![PHP 7.4–8.3](https://img.shields.io/badge/PHP-7.4%E2%80%938.3-777bb4?style=flat-square)
 ![License GPLv2+](https://img.shields.io/badge/License-GPLv2%2B-10b981?style=flat-square)
 ![Release v3.0.0](https://img.shields.io/badge/Release-v3.0.0-6366f1?style=flat-square)
@@ -19,7 +19,7 @@ Agency maintenance suite: immutable Monthly Report Archives, Uptime & TTFB Monit
 - New in v3.0.0: **Immutable Monthly Archived Client Report Snapshots** (`GET/POST /eosite-cled/v1/snapshots`), **Automated Hourly Uptime & TTFB Ping Monitor** (`wp eosite-cled uptime-ping`), and opt-in **Google PageSpeed Insights / CWV Snapshot**
 - EOSITE Stack Telemetry Bridge, Internal Broken Link Auditor, Brand/QA JSON blueprints, 25-point Pre-Launch QA Flight Deck, 404 301 exporter & editor-safe `Cmd+K` Spotlight
 - GitHub Actions PHP 7.4–8.3 CI + CORS-safe WordPress Playground live demo blueprint
-- WordPress 7.1 + PHP 8.3 verified: 0 PCP errors, 0 warnings
+- WordPress 7.2 + PHP 8.3 verified: 0 PCP errors, 0 warnings
 
 ## Quick Installation
 
